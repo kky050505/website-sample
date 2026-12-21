@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Light Up Your Celebration | Cahaya CK 88</title>
+  <meta name="description" content="Cahaya CK 88 - Premium fireworks from Sabah, Malaysia" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 顶部导航 -->
+  <header class="topbar">
+    <a class="brand-mark" href="#" aria-label="Cahaya CK 88 Home">CK 88</a>
+    <div class="search-wrap">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input class="search-input" id="searchInput" type="search"
+             placeholder="What are you looking for?" aria-label="Search products" />
+    </div>
+  </header>
+
+  <!-- 首屏 -->
+  <section class="hero">
+    <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <div class="hero-logo" aria-hidden="true">
+        <span>☀</span>
+        <span>Cahaya CK 88</span>
+      </div>
+      <h1 class="hero-title">Light Up Your<br />Celebration</h1>
+      <p class="hero-subtitle">Premium Fireworks From Sabah, Malaysia</p>
+      <a class="cta-btn" href="#catalog">View Our Fireworks</a>
+    </div>
+
+    <!-- 门店卡片:地址、电话、地图链接请换成真实资料 -->
+    <div class="stores-wrapper">
+      <div class="stores-track" id="storesTrack">
+        <article class="store-card">
+          <div class="pin-box" aria-hidden="true">📍</div>
+          <div class="store-meta">
+            <h3>Emart</h3>
+            <p>Kota Kinabalu, Sabah<br />088-000000</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=Emart+Kota+Kinabalu" target="_blank" rel="noopener noreferrer">Get directions</a>
+          </div>
+        </article>
+
+        <article class="store-card">
+          <div class="pin-box" aria-hidden="true">📍</div>
+          <div class="store-meta">
+            <h3>Kolombong</h3>
+            <p>Kolombong, Sabah<br />088-000000</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=Kolombong+Kota+Kinabalu" target="_blank" rel="noopener noreferrer">Get directions</a>
+          </div>
+        </article>
+
+        <article class="store-card">
+          <div class="pin-box" aria-hidden="true">📍</div>
+          <div class="store-meta">
+            <h3>Lido Plaza</h3>
+            <p>Kota Kinabalu, Sabah<br />088-000000</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=Lido+Plaza+Kota+Kinabalu" target="_blank" rel="noopener noreferrer">Get directions</a>
+          </div>
+        </article>
+
+        <article class="store-card">
+          <div class="pin-box" aria-hidden="true">📍</div>
+          <div class="store-meta">
+            <h3>Main Store</h3>
+            <p>Kota Kinabalu, Sabah<br />088-000000</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=Kota+Kinabalu" target="_blank" rel="noopener noreferrer">Get directions</a>
+          </div>
+        </article>
+
+        <article class="store-card">
+          <div class="pin-box" aria-hidden="true">📍</div>
+          <div class="store-meta">
+            <h3>Putatan</h3>
+            <p>Putatan, Sabah<br />088-000000</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=Putatan+Sabah" target="_blank" rel="noopener noreferrer">Get directions</a>
+          </div>
+        </article>
+      </div>
+      <button class="scroll-next" id="scrollNext" type="button" aria-label="Scroll stores">›</button>
+    </div>
+  </section>
+
+  <!-- 产品目录 -->
+  <section class="catalog" id="catalog">
+    <h2>Our Fireworks</h2>
+    <div class="product-grid" id="productGrid">
+      <article class="product-card" data-name="Rainbow Fountain 彩虹喷泉">
+        <div class="product-img" aria-hidden="true">🎆</div>
+        <div class="product-info">
+          <h3>Rainbow Fountain</h3>
+          <p>多色喷泉烟花,适合家庭庆祝。</p>
+          <span class="price">RM 25</span>
+        </div>
+      </article>
+
+      <article class="product-card" data-name="Sky Shot 36 连发烟花">
+        <div class="product-img" aria-hidden="true">🎇</div>
+        <div class="product-info">
+          <h3>Sky Shot 36</h3>
+          <p>36 发连射,高空绽放。</p>
+          <span class="price">RM 88</span>
+        </div>
+      </article>
+
+      <article class="product-card" data-name="Sparkler 仙女棒">
+        <div class="product-img" aria-hidden="true">✨</div>
+        <div class="product-info">
+          <h3>Sparkler Pack</h3>
+          <p>安全手持仙女棒,10 支装。</p>
+          <span class="price">RM 10</span>
+        </div>
+      </article>
+
+      <article class="product-card" data-name="Mega Cake 大型组合烟花">
+        <div class="product-img" aria-hidden="true">🧨</div>
+        <div class="product-info">
+          <h3>Mega Cake</h3>
+          <p>大型组合烟花,节庆主角。</p>
+          <span class="price">RM 168</span>
+        </div>
+      </article>
+    </div>
+    <p class="empty-tip" id="emptyTip" role="status" aria-live="polite">没有找到相关产品。</p>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    © 2026 Cahaya CK 88 · Sabah, Malaysia<br />
+    请遵守当地法规,安全燃放。
+  </footer>
+
+  <!-- WhatsApp 悬浮按钮 -->
+  <a class="wa-float" href="https://wa.me/60123456789" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">WA</a>
+
+  <script>
+    // 1. 搜索产品
+    const searchInput = document.getElementById("searchInput");
+    const cards = document.querySelectorAll(".product-card");
+    const emptyTip = document.getElementById("emptyTip");
+    const catalogSection = document.getElementById("catalog");
+
+    function filterProducts() {
+      const keyword = searchInput.value.trim().toLowerCase();
+      let visible = 0;
+
+      cards.forEach(card => {
+        const text = `${card.dataset.name || ""} ${card.textContent || ""}`.toLowerCase();
+        const match = !keyword || text.includes(keyword);
+        card.hidden = !match;
+        if (match) visible++;
+      });
+
+      emptyTip.style.display = visible === 0 ? "block" : "none";
+      return visible;
+    }
+
+    searchInput.addEventListener("input", filterProducts);
+    searchInput.addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        filterProducts();
+        catalogSection.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+
+    // 2. 门店卡片横向滚动
+    const track = document.getElementById("storesTrack");
+    const scrollNextBtn = document.getElementById("scrollNext");
+
+    function updateScrollButton() {
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      scrollNextBtn.style.opacity = maxScroll <= 4 || track.scrollLeft >= maxScroll - 4 ? "0.35" : "1";
+    }
+
+    scrollNextBtn.addEventListener("click", () => {
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      if (track.scrollLeft >= maxScroll - 4) {
+        track.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        track.scrollBy({ left: 320, behavior: "smooth" });
+      }
+    });
+    track.addEventListener("scroll", updateScrollButton, { passive: true });
+    window.addEventListener("resize", updateScrollButton);
+    updateScrollButton();
+
+    // 3. Canvas 动态烟花背景
+    const canvas = document.getElementById("fireworks-canvas");
+    const ctx = canvas.getContext("2d");
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let cssWidth = 0;
+    let cssHeight = 0;
+    let dpr = 1;
+
+    function resize() {
+      const hero = canvas.parentElement;
+      cssWidth = hero.clientWidth;
+      cssHeight = hero.clientHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(cssWidth * dpr));
+      canvas.height = Math.max(1, Math.floor(cssHeight * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    const rockets = [];
+    const sparks = [];
+    const palette = ["#ff4d6d", "#ffd166", "#4cc9f0", "#c77dff", "#80ed99", "#ff9f1c"];
+
+    class Rocket {
+      constructor() {
+        this.x = Math.random() * cssWidth;
+        this.y = cssHeight;
+        this.targetY = cssHeight * (0.14 + Math.random() * 0.34);
+        this.speed = 6 + Math.random() * 3.5;
+        this.color = palette[Math.floor(Math.random() * palette.length)];
+      }
+      update() {
+        this.y -= this.speed;
+        if (this.y <= this.targetY) {
+          this.explode();
+          return false;
+        }
+        return true;
+      }
+      draw() {
+        ctx.fillStyle = this.color;
+        ctx.fillRect(this.x, this.y, 2.5, 9);
+      }
+      explode() {
+        const count = 50 + Math.floor(Math.random() * 40);
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+          const velocity = 1.5 + Math.random() * 4.5;
+          sparks.push({
+            x: this.x,
+            y: this.y,
+            vx: Math.cos(angle) * velocity,
+            vy: Math.sin(angle) * velocity,
+            alpha: 1,
+            decay: 0.012 + Math.random() * 0.014,
+            color: this.color
+          });
+        }
+      }
+    }
+
+    function drawStaticBackdrop() {
+      ctx.clearRect(0, 0, cssWidth, cssHeight);
+      ctx.fillStyle = "#080a10";
+      ctx.fillRect(0, 0, cssWidth, cssHeight);
+    }
+
+    function loop() {
+      if (prefersReducedMotion) {
+        drawStaticBackdrop();
+        return;
+      }
+
+      ctx.fillStyle = "rgba(8, 10, 16, 0.14)";
+      ctx.fillRect(0, 0, cssWidth, cssHeight);
+
+      if (Math.random() < 0.065) rockets.push(new Rocket());
+
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        rockets[i].draw();
+        if (!rockets[i].update()) rockets.splice(i, 1);
+      }
+
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vy += 0.045;
+        s.vx *= 0.985;
+        s.alpha -= s.decay;
+
+        ctx.globalAlpha = Math.max(s.alpha, 0);
+        ctx.fillStyle = s.color;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, 2.6, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (s.alpha <= 0) sparks.splice(i, 1);
+      }
+      ctx.globalAlpha = 1;
+
+      requestAnimationFrame(loop);
+    }
+    loop();
+  </script>
+</body>
+</html>
