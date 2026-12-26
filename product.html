@@ -32,17 +32,32 @@
       align-items: center;
     }
     .detail-visual {
-      height: 280px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #1b1f2a, #2a2f3d);
-      display: grid;
-      place-items: center;
-      font-size: 92px;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      max-height: 420px;
       overflow: hidden;
+      border-radius: 14px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .detail-visual img,
+    .detail-visual video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 12px;
+    }
+    .media-fallback {
+      font-size: 64px;
+      line-height: 1;
     }
     .detail-info h1 {
       font-size: clamp(28px, 4vw, 40px);
       margin-bottom: 12px;
+      color: #ffffff;
     }
     .detail-info p {
       color: rgba(255, 255, 255, 0.82);
@@ -75,14 +90,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      margin-top: 18px;
       padding: 13px 22px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.25);
       color: #fff;
       text-decoration: none;
     }
-
-    /* 视频与产品概述区块 */
     .detail-section {
       margin-top: 28px;
       background: var(--glass);
@@ -96,16 +110,20 @@
       color: #ffd166;
     }
     .video-box {
+      position: relative;
       width: 100%;
+      aspect-ratio: 16 / 9;
       border-radius: 16px;
       overflow: hidden;
       background: #000;
       border: 1px solid rgba(255, 255, 255, 0.12);
     }
+    .video-box iframe,
     .video-box video {
       width: 100%;
-      max-height: 460px;
+      height: 100%;
       display: block;
+      border: 0;
     }
     .overview-list p {
       color: rgba(255, 255, 255, 0.85);
@@ -126,9 +144,10 @@
   <main class="detail-wrap">
     <a class="back-link" href="index.html#catalog">← Back to Our Fireworks</a>
 
-    <!-- 顶部基础信息 -->
     <section class="detail-card">
-      <div class="detail-visual" id="pIcon">🎆</div>
+      <div class="detail-visual" id="pIcon">
+        <span class="media-fallback" aria-hidden="true">🎆</span>
+      </div>
       <div class="detail-info">
         <h1 id="pName">Rainbow Fountain</h1>
         <p id="pDesc">多色喷泉烟花,适合家庭庆祝。</p>
@@ -139,23 +158,16 @@
       </div>
     </section>
 
-    <!-- 产品演示视频（有视频才显示） -->
-    <section class="detail-section" id="videoSection" hidden>
-      <h2>Demo Video</h2>
-      <div class="video-box">
-        <video id="pVideo" controls playsinline preload="metadata">
-          您的浏览器不支持播放视频。
-        </video>
-      </div>
-    </section>
+<section class="detail-section" id="videoSection" hidden>
+  <h2>Demo Video</h2>
+  <div class="video-box" id="videoBox"></div>
+</section>
 
-    <!-- 多段产品概述 -->
     <section class="detail-section" id="overviewSection">
       <h2>Product Overview</h2>
       <div class="overview-list" id="pOverview"></div>
     </section>
 
-    <!-- 其他产品推荐 -->
     <section class="detail-section" id="relatedSection">
       <h2>Other Fireworks</h2>
       <div class="product-grid" id="relatedGrid"></div>
@@ -168,77 +180,103 @@
     请遵守当地法规,安全燃放。
   </footer>
 
+  <script src="product.js"></script>
   <script>
-    const WA_NUMBER = "60184088889"; // 换成真实号码
-    const PRODUCTS = {
-      "rainbow-fountain": {
+    const WA_NUMBER = "60184088889";
+    const FALLBACK_PRODUCTS = {
+      "p001": {
         icon: "🎆",
-        video: "videos/rainbow-fountain.mp4", // 把视频放到 videos 文件夹，或直接写成 "rainbow-fountain.mp4"
+        image: "images/p001.png",
+        video: "videos/p001.mp4",
         name: "Rainbow Fountain",
         desc: "多色喷泉烟花,适合家庭庆祝、生日与小型聚会,地面燃放效果稳定。",
         price: "RM 25",
         overview: [
-          "Rainbow Fountain 是一款主打多彩喷射效果的地面烟花，点燃后色彩层次丰富、火花细腻，非常适合在庭院或空旷场地营造热烈的庆祝氛围。",
-          "相比高空连发类烟花，它的噪音更低、燃放轨迹更集中，适合生日派对、家庭聚会、节日拍照以及晚间小型活动开场。",
-          "燃放前请确保将其平放于稳固、平整且远离易燃物的地面上，点燃后请迅速退至安全距离观赏，并遵守当地安全规定。"
-        ]
-      },
-      "sky-shot-36": {
-        icon: "🎇",
-        video: "videos/sky-shot-36.mp4", // 有视频时填路径，例如 "videos/sky-shot-36.mp4"
-        name: "Sky Shot 36",
-        desc: "36 发连射烟花,高空绽放节奏紧凑,适合节庆倒数与户外场地。",
-        price: "RM 88",
-        overview: [
-          "Sky Shot 36 拥有 36 发连续升空效果，花型在高空依次绽放，视觉冲击力强，适合大型节庆倒数和开张仪式。",
-          "每一发衔接紧凑，色彩明亮饱满，在夜空下能形成持续不断的观赏高潮。",
-          "请在完全空旷的户外场地使用，避免靠近建筑物、电线和树木。"
-        ]
-      },
-      "sparkler-pack": {
-        icon: "✨",
-        video: "videos/sparkler-pack.mp4",
-        name: "Sparkler Pack",
-        desc: "安全手持仙女棒,10 支装,适合拍照氛围与儿童在成人陪同下使用。",
-        price: "RM 10",
-        overview: [
-          "Sparkler Pack 每包 10 支装，燃烧时散发柔和明亮的金色火花，是婚礼、生日和节日合照的氛围神器。",
-          "操作简单，手持设计方便互动，使用后请将金属棒放入清水或沙土中完全冷却再丢弃。",
-          "儿童使用时须有成人在旁陪同与看护。"
-        ]
-      },
-      "mega-cake": {
-        icon: "🧨",
-        video: "videos/mega-cake.mp4",
-        name: "Mega Cake",
-        desc: "大型组合烟花,多段花型衔接,适合婚礼、开张与大型庆典压轴。",
-        price: "RM 168",
-        overview: [
-          "Mega Cake 属于大型组合烟花，一次点燃即可呈现多段花型变化与丰富的声光节奏，适合压轴表演。",
-          "无论是婚礼晚宴、公司庆典还是大型节庆活动，都能迅速点燃全场气氛。",
-          "建议提前确认燃放场地面积与周边安全距离，并由成年人按说明操作。"
+          "Rainbow Fountain 主打多彩喷射效果，色彩层次丰富。",
+          "适合生日派对、家庭聚会与晚间小型活动开场。"
         ]
       }
     };
 
+    const catalog = (typeof PRODUCTS === "object" && PRODUCTS !== null) ? PRODUCTS : FALLBACK_PRODUCTS;
+    const entries = Object.entries(catalog);
     const id = new URLSearchParams(location.search).get("id");
-    const item = PRODUCTS[id] || PRODUCTS["rainbow-fountain"];
+    const activeKey = catalog[id] ? id : (entries[0] ? entries[0][0] : "p001");
+    const item = catalog[activeKey] || FALLBACK_PRODUCTS.p001;
 
-    document.title = `${item.name} | KC MEDIA HQ`;
-    document.getElementById("pIcon").textContent = item.icon;
-    document.getElementById("pName").textContent = item.name;
-    document.getElementById("pDesc").textContent = item.desc;
-    document.getElementById("pPrice").textContent = item.price;
+    document.title = `${item.name || activeKey} | KC MEDIA HQ`;
 
-    // 渲染视频（有视频地址时显示）
-    const videoSection = document.getElementById("videoSection");
-    const videoEl = document.getElementById("pVideo");
-    if (item.video) {
-      videoEl.src = item.video;
-      videoSection.hidden = false;
+    const visualEl = document.getElementById("pIcon");
+    if (item.image) {
+      visualEl.innerHTML = `<img src="${item.image}" alt="${item.name || activeKey}" />`;
+      const img = visualEl.querySelector("img");
+      if (img) {
+        img.addEventListener("error", () => {
+          visualEl.innerHTML = `<span class="media-fallback" aria-hidden="true">${item.icon || "🎆"}</span>`;
+        });
+      }
+    } else {
+      visualEl.innerHTML = `<span class="media-fallback" aria-hidden="true">${item.icon || "🎆"}</span>`;
     }
 
-    // 渲染多段产品概述
+    document.getElementById("pName").textContent = item.name || activeKey;
+    document.getElementById("pDesc").textContent = item.desc || "";
+    document.getElementById("pPrice").textContent = item.price || "";
+
+function getYouTubeEmbedUrl(url) {
+  if (!url) return "";
+  try {
+    const u = new URL(url.trim());
+    let id = "";
+
+    if (u.hostname.includes("youtu.be")) {
+      id = u.pathname.replace("/", "").split("/")[0];
+    } else if (u.hostname.includes("youtube.com")) {
+      if (u.pathname.startsWith("/embed/")) {
+        id = u.pathname.split("/embed/")[1].split("/")[0];
+      } else if (u.pathname.startsWith("/shorts/")) {
+        id = u.pathname.split("/shorts/")[1].split("/")[0];
+      } else {
+        id = u.searchParams.get("v") || "";
+      }
+    }
+
+    return id ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0` : "";
+  } catch {
+    return "";
+  }
+}
+
+const videoSection = document.getElementById("videoSection");
+const videoBox = document.getElementById("videoBox");
+const ytSource = item.youtube || (item.video && item.video.includes("youtu") ? item.video : "");
+const embedUrl = getYouTubeEmbedUrl(ytSource);
+
+if (videoSection && videoBox) {
+  videoBox.innerHTML = "";
+  if (embedUrl) {
+    videoBox.innerHTML = `
+      <iframe
+        src="${embedUrl}"
+        title="${item.name || activeKey} Demo Video"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+        loading="lazy"
+      ></iframe>
+    `;
+    videoSection.hidden = false;
+  } else if (item.video) {
+    videoBox.innerHTML = `
+      <video src="${item.video}" controls playsinline preload="metadata">
+        您的浏览器不支持播放视频。
+      </video>
+    `;
+    videoSection.hidden = false;
+  } else {
+    videoSection.hidden = true;
+  }
+}
     const overviewEl = document.getElementById("pOverview");
     overviewEl.innerHTML = "";
     (item.overview || []).forEach(paragraph => {
@@ -247,27 +285,39 @@
       overviewEl.appendChild(p);
     });
 
-    const text = `Hi, I would like to order ${item.name} (${item.price}).`;
+    const text = `Hi, I would like to order ${item.name || activeKey} (${item.price || ""}).`;
     document.getElementById("pWa").href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
 
-// 渲染其他产品（自动排除当前产品）
     const relatedGrid = document.getElementById("relatedGrid");
-    Object.entries(PRODUCTS).forEach(([key, prod]) => {
-      if (key === id) return;
+    entries
+      .filter(([key]) => key !== activeKey)
+      .slice(0, 8)
+      .forEach(([key, prod]) => {
+        const card = document.createElement("a");
+        card.className = "product-card";
+        card.href = `product.html?id=${encodeURIComponent(key)}`;
+        const thumbHtml = prod.image
+          ? `<img src="${prod.image}" alt="${prod.name || key}" loading="lazy" />`
+          : `<span aria-hidden="true">${prod.icon || "🎆"}</span>`;
 
-      const card = document.createElement("a");
-      card.className = "product-card";
-      card.href = `product.html?id=${encodeURIComponent(key)}`;
-      card.innerHTML = `
-        <div class="product-img" aria-hidden="true">${prod.icon}</div>
-        <div class="product-info">
-          <h3>${prod.name}</h3>
-          <p>${prod.desc}</p>
-          <span class="price">${prod.price}</span>
-        </div>
-      `;
-      relatedGrid.appendChild(card);
-    });
+        card.innerHTML = `
+          <div class="product-img">${thumbHtml}</div>
+          <div class="product-info">
+            <h3>${prod.name || key}</h3>
+            <p>${prod.desc || ""}</p>
+            <span class="price">${prod.price || ""}</span>
+          </div>
+        `;
+        const img = card.querySelector("img");
+        if (img) {
+          img.addEventListener("error", () => {
+            img.replaceWith(Object.assign(document.createElement("span"), {
+              textContent: prod.icon || "🎆"
+            }));
+          });
+        }
+        relatedGrid.appendChild(card);
+      });
   </script>
 </body>
 </html>

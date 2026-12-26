@@ -116,7 +116,29 @@
   </svg>
 </a>
 
+<script src="product.js"></script>
   <script>
+const productGrid = document.getElementById("productGrid");
+  if (productGrid && typeof PRODUCTS === "object" && PRODUCTS !== null) {
+    productGrid.innerHTML = "";
+    Object.entries(PRODUCTS).forEach(([key, prod]) => {
+      const card = document.createElement("a");
+      card.className = "product-card";
+      card.href = `product.html?id=${encodeURIComponent(key)}`;
+      card.dataset.name = prod.name || key;
+      card.innerHTML = `
+        <div class="product-img">
+          <img src="${prod.image || ""}" alt="${prod.name || key}" loading="lazy" />
+        </div>
+        <div class="product-info">
+          <h3>${prod.name || key}</h3>
+          <p>${prod.desc || ""}</p>
+          <span class="price">${prod.price || ""}</span>
+        </div>
+      `;
+      productGrid.appendChild(card);
+    });
+  }
     // 1. 搜索产品
     const searchInput = document.getElementById("searchInput");
     const cards = document.querySelectorAll(".product-card");
